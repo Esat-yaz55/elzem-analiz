@@ -1,0 +1,1247 @@
+
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="ELZEM İstatistik & Analiz - SPSS, AMOS, SmartPLS, akademik araştırma, tez ve makale veri analizi danışmanlığı.">
+<title>ELZEM İstatistik & Analiz</title>
+
+<style>
+:root {
+  --primary: #173b63;
+  --secondary: #2469a6;
+  --accent: #20a66b;
+  --light: #f4f7fb;
+  --dark: #172638;
+  --text: #536273;
+  --white: #ffffff;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: Arial, Helvetica, sans-serif;
+  color: var(--dark);
+  line-height: 1.7;
+  background: var(--white);
+}
+
+a {
+  text-decoration: none;
+}
+
+.container {
+  width: 90%;
+  max-width: 1160px;
+  margin: auto;
+}
+
+/* MENÜ */
+
+header {
+  background: var(--white);
+  box-shadow: 0 2px 15px rgba(0,0,0,.07);
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+}
+
+.navbar {
+  min-height: 76px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 20px;
+}
+
+.logo {
+  color: var(--primary);
+  font-size: 21px;
+  font-weight: 800;
+  letter-spacing: .3px;
+}
+
+.logo span {
+  color: var(--accent);
+}
+
+.nav-links {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  list-style: none;
+}
+
+.nav-links a {
+  color: var(--dark);
+  font-size: 14px;
+  font-weight: 600;
+  transition: .2s;
+}
+
+.nav-links a:hover {
+  color: var(--accent);
+}
+
+.menu-toggle {
+  display: none;
+  border: none;
+  background: none;
+  color: var(--primary);
+  font-size: 27px;
+  cursor: pointer;
+}
+
+/* ANA SAYFA */
+
+.hero {
+  background: linear-gradient(125deg, #102e50, #2469a6);
+  color: white;
+  padding: 105px 0;
+}
+
+.hero-content {
+  max-width: 780px;
+}
+
+.hero h1 {
+  font-size: 43px;
+  line-height: 1.25;
+  margin-bottom: 22px;
+}
+
+.hero p {
+  font-size: 18px;
+  color: #e5edf7;
+  margin-bottom: 30px;
+  max-width: 700px;
+}
+
+.hero-buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
+}
+
+.btn {
+  display: inline-block;
+  padding: 13px 23px;
+  border-radius: 7px;
+  font-weight: 700;
+  font-size: 14px;
+  transition: .25s;
+}
+
+.btn:hover {
+  transform: translateY(-2px);
+}
+
+.btn-green {
+  background: var(--accent);
+  color: white;
+}
+
+.btn-white {
+  background: white;
+  color: var(--primary);
+}
+
+/* GENEL BÖLÜMLER */
+
+section {
+  padding: 75px 0;
+}
+
+.section-title {
+  text-align: center;
+  margin-bottom: 42px;
+}
+
+.section-title h2 {
+  color: var(--primary);
+  font-size: 31px;
+  margin-bottom: 10px;
+}
+
+.section-title p {
+  color: var(--text);
+  max-width: 700px;
+  margin: auto;
+}
+
+.light-section {
+  background: var(--light);
+}
+
+/* GRUPLAR */
+
+.group-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 23px;
+}
+
+.group-card {
+  background: white;
+  padding: 28px 24px;
+  border-radius: 12px;
+  box-shadow: 0 5px 22px rgba(0,0,0,.06);
+  border: 1px solid #edf0f4;
+  display: flex;
+  flex-direction: column;
+  transition: .25s;
+}
+
+.group-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 10px 28px rgba(0,0,0,.10);
+}
+
+.group-icon {
+  font-size: 35px;
+  margin-bottom: 15px;
+}
+
+.group-card h3 {
+  color: var(--primary);
+  font-size: 19px;
+  margin-bottom: 12px;
+}
+
+.group-card p {
+  color: var(--text);
+  font-size: 14px;
+  margin-bottom: 22px;
+  flex: 1;
+}
+
+.group-card .btn {
+  text-align: center;
+  background: var(--primary);
+  color: white;
+}
+
+/* HİZMETLER */
+
+.services-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 22px;
+}
+
+.service-card {
+  padding: 25px;
+  background: white;
+  border-radius: 10px;
+  border: 1px solid #e8edf3;
+  box-shadow: 0 4px 15px rgba(0,0,0,.04);
+}
+
+.service-card h3 {
+  color: var(--primary);
+  font-size: 18px;
+  margin-bottom: 10px;
+}
+
+.service-card p {
+  color: var(--text);
+  font-size: 14px;
+}
+
+/* HAKKIMIZDA */
+
+.about-content {
+  max-width: 850px;
+  margin: auto;
+  text-align: center;
+}
+
+.about-content p {
+  color: var(--text);
+  margin-bottom: 15px;
+}
+
+/* ÇALIŞMA SÜRECİ */
+
+.steps {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 20px;
+  text-align: center;
+}
+
+.step {
+  padding: 24px 16px;
+  background: white;
+  border-radius: 10px;
+  border: 1px solid #e9eef3;
+}
+
+.step-number {
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  background: var(--primary);
+  color: white;
+  font-size: 20px;
+  font-weight: bold;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  margin: 0 auto 15px;
+}
+
+.step h3 {
+  color: var(--primary);
+  font-size: 17px;
+  margin-bottom: 8px;
+}
+
+.step p {
+  font-size: 13px;
+  color: var(--text);
+}
+
+/* İLETİŞİM */
+
+.contact-box {
+  background: linear-gradient(120deg, #173b63, #2469a6);
+  color: white;
+  border-radius: 14px;
+  padding: 48px 25px;
+  text-align: center;
+}
+
+.contact-box h2 {
+  font-size: 30px;
+  margin-bottom: 12px;
+}
+
+.contact-box p {
+  color: #e4edf7;
+  margin-bottom: 25px;
+}
+
+.contact-buttons {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 13px;
+}
+
+.contact-info {
+  margin-top: 25px;
+  color: #e4edf7;
+  font-size: 14px;
+}
+
+.contact-info a {
+  color: white;
+}
+
+/* ALT BİLGİ */
+
+footer {
+  background: #10263e;
+  color: #d8e2ee;
+  padding: 27px 0;
+  text-align: center;
+  font-size: 13px;
+}
+
+footer a {
+  color: white;
+}
+
+/* WHATSAPP SOHBET BALONCUĞU */
+
+.chat-launcher {
+  position: fixed;
+  right: 24px;
+  bottom: 24px;
+  width: 62px;
+  height: 62px;
+  border: none;
+  border-radius: 50%;
+  background: #25d366;
+  color: white;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  cursor: pointer;
+  z-index: 2000;
+  box-shadow: 0 4px 18px rgba(0,0,0,.25);
+  transition: .25s;
+}
+
+.chat-launcher:hover {
+  transform: scale(1.08);
+  background: #1ebd5b;
+}
+
+.chat-launcher svg {
+  width: 34px;
+  height: 34px;
+  fill: white;
+}
+
+.chat-tooltip {
+  position: fixed;
+  right: 98px;
+  bottom: 38px;
+  background: white;
+  padding: 10px 15px;
+  border-radius: 20px;
+  color: #243447;
+  font-size: 13px;
+  font-weight: bold;
+  box-shadow: 0 3px 15px rgba(0,0,0,.12);
+  z-index: 1999;
+  pointer-events: none;
+}
+
+/* SOHBET PENCERESİ */
+
+.chat-window {
+  position: fixed;
+  right: 24px;
+  bottom: 100px;
+  width: 355px;
+  max-width: calc(100vw - 30px);
+  height: 490px;
+  max-height: calc(100vh - 125px);
+  background: white;
+  border-radius: 15px;
+  overflow: hidden;
+  box-shadow: 0 8px 35px rgba(0,0,0,.22);
+  z-index: 2001;
+  display: none;
+  flex-direction: column;
+  animation: chatOpen .22s ease;
+}
+
+.chat-window.open {
+  display: flex;
+}
+
+@keyframes chatOpen {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.chat-header {
+  background: #087e50;
+  color: white;
+  padding: 17px 18px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.chat-header-left {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+}
+
+.chat-logo {
+  width: 42px;
+  height: 42px;
+  background: white;
+  color: #087e50;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 22px;
+}
+
+.chat-header h3 {
+  font-size: 15px;
+  margin-bottom: 2px;
+}
+
+.chat-header small {
+  font-size: 11px;
+  color: #e3fff1;
+}
+
+.chat-close {
+  background: transparent;
+  color: white;
+  border: none;
+  font-size: 26px;
+  cursor: pointer;
+  line-height: 1;
+}
+
+.chat-body {
+  flex: 1;
+  padding: 18px 14px;
+  background-color: #eaf1e9;
+  background-image: radial-gradient(rgba(0,0,0,.035) 1px, transparent 1px);
+  background-size: 17px 17px;
+  overflow-y: auto;
+}
+
+.chat-date {
+  text-align: center;
+  margin-bottom: 17px;
+}
+
+.chat-date span {
+  display: inline-block;
+  background: #dce9dc;
+  color: #526052;
+  padding: 5px 12px;
+  border-radius: 7px;
+  font-size: 11px;
+}
+
+.chat-message {
+  background: white;
+  color: #263238;
+  padding: 12px 13px;
+  border-radius: 0 10px 10px 10px;
+  max-width: 90%;
+  width: fit-content;
+  font-size: 13px;
+  line-height: 1.6;
+  box-shadow: 0 1px 2px rgba(0,0,0,.08);
+  margin-bottom: 12px;
+}
+
+.chat-message strong {
+  color: #087e50;
+}
+
+.chat-time {
+  display: block;
+  text-align: right;
+  font-size: 10px;
+  color: #8a9691;
+  margin-top: 5px;
+}
+
+.chat-suggestions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+  margin-top: 12px;
+}
+
+.chat-suggestions button {
+  background: white;
+  border: 1px solid #25a66a;
+  color: #087e50;
+  padding: 7px 10px;
+  border-radius: 18px;
+  font-size: 11px;
+  cursor: pointer;
+}
+
+.chat-suggestions button:hover {
+  background: #e4f7eb;
+}
+
+.chat-footer {
+  padding: 12px;
+  background: #f7f7f7;
+  border-top: 1px solid #e5e5e5;
+}
+
+.chat-input-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.chat-input {
+  flex: 1;
+  min-width: 0;
+  border: 1px solid #ddd;
+  background: white;
+  border-radius: 25px;
+  padding: 12px 15px;
+  outline: none;
+  font-size: 13px;
+  font-family: inherit;
+}
+
+.chat-input:focus {
+  border-color: #25a66a;
+}
+
+.chat-send {
+  width: 43px;
+  height: 43px;
+  border: none;
+  border-radius: 50%;
+  background: #25d366;
+  color: white;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.chat-send:hover {
+  background: #1ebd5b;
+}
+
+.chat-send svg {
+  width: 21px;
+  height: 21px;
+  fill: white;
+}
+
+.chat-note {
+  text-align: center;
+  color: #89918c;
+  font-size: 10px;
+  margin-top: 8px;
+}
+
+/* MOBİL UYUMLULUK */
+
+@media (max-width: 850px) {
+  .nav-links {
+    gap: 13px;
+  }
+
+  .nav-links a {
+    font-size: 12px;
+  }
+
+  .group-grid,
+  .services-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .steps {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 650px) {
+  .navbar {
+    min-height: 68px;
+  }
+
+  .logo {
+    font-size: 17px;
+  }
+
+  .menu-toggle {
+    display: block;
+  }
+
+  .nav-links {
+    display: none;
+    position: absolute;
+    top: 68px;
+    left: 0;
+    right: 0;
+    background: white;
+    padding: 18px 5%;
+    flex-direction: column;
+    align-items: flex-start;
+    box-shadow: 0 8px 15px rgba(0,0,0,.08);
+  }
+
+  .nav-links.active {
+    display: flex;
+  }
+
+  .nav-links a {
+    font-size: 14px;
+  }
+
+  .hero {
+    padding: 75px 0;
+  }
+
+  .hero h1 {
+    font-size: 31px;
+  }
+
+  .hero p {
+    font-size: 15px;
+  }
+
+  section {
+    padding: 55px 0;
+  }
+
+  .section-title h2 {
+    font-size: 25px;
+  }
+
+  .group-grid,
+  .services-grid,
+  .steps {
+    grid-template-columns: 1fr;
+  }
+
+  .contact-box h2 {
+    font-size: 24px;
+  }
+
+  .chat-window {
+    right: 10px;
+    bottom: 88px;
+    width: calc(100vw - 20px);
+    height: min(490px, calc(100vh - 110px));
+    max-width: none;
+  }
+
+  .chat-launcher {
+    right: 16px;
+    bottom: 16px;
+    width: 58px;
+    height: 58px;
+  }
+
+  .chat-tooltip {
+    right: 85px;
+    bottom: 32px;
+    font-size: 11px;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<!-- MENÜ -->
+
+<header>
+  <div class="container navbar">
+    <a href="#anasayfa" class="logo">
+      ELZEM <span>İSTATİSTİK & ANALİZ</span>
+    </a>
+
+    <button class="menu-toggle" id="menuToggle" aria-label="Menüyü aç">☰</button>
+
+    <ul class="nav-links" id="navLinks">
+      <li><a href="#anasayfa">Ana Sayfa</a></li>
+      <li><a href="#hizmetler">Hizmetler</a></li>
+      <li><a href="#gruplar">Gruplarımız</a></li>
+      <li><a href="#hakkimizda">Hakkımızda</a></li>
+      <li><a href="#surec">Çalışma Süreci</a></li>
+      <li><a href="#iletisim">İletişim</a></li>
+    </ul>
+  </div>
+</header>
+
+<!-- ANA SAYFA -->
+
+<section class="hero" id="anasayfa">
+  <div class="container">
+    <div class="hero-content">
+      <h1>Bilimsel Verilerinizi Anlamlı Sonuçlara Dönüştürün</h1>
+
+      <p>
+        Akademik araştırmalarınız, tezleriniz ve bilimsel çalışmalarınız için
+        istatistiksel veri analizi, uygun test seçimi ve raporlama desteği.
+      </p>
+
+      <div class="hero-buttons">
+        <a href="https://t.me/Verianaliz_raporlama"
+           target="_blank" rel="noopener"
+           class="btn btn-green">
+          Telegram Üzerinden İletişim
+        </a>
+
+        <a href="https://wa.me/905518773521"
+           target="_blank" rel="noopener"
+           class="btn btn-white">
+          WhatsApp İletişim
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TELEGRAM GRUPLARI -->
+
+<section id="gruplar" class="light-section">
+  <div class="container">
+
+    <div class="section-title">
+      <h2>Telegram Gruplarımız</h2>
+      <p>
+        Akademik duyurular, anket çalışmaları ve istatistiksel veri analizi
+        konularında bilgi paylaşımı için gruplarımıza katılabilirsiniz.
+      </p>
+    </div>
+
+    <div class="group-grid">
+
+      <div class="group-card">
+        <div class="group-icon">🎓</div>
+        <h3>Yüksek Lisans ve Doktora Yardımlaşma</h3>
+        <p>
+          Üniversitelerin yüksek lisans ve doktora öğrenci alım ilanları,
+          lisansüstü başvuru tarihleri, akademik duyurular ve
+          lisansüstü eğitim süreçlerine ilişkin bilgi paylaşımı.
+        </p>
+        <a href="https://t.me/YuksekLisansDoktoraa"
+           target="_blank" rel="noopener"
+           class="btn">
+          Gruba Katıl
+        </a>
+      </div>
+
+      <div class="group-card">
+        <div class="group-icon">📋</div>
+        <h3>Yüksek Lisans Anket ve Yardımlaşma</h3>
+        <p>
+          Lisansüstü öğrencilerin anket çalışmalarını paylaşabilecekleri,
+          Google Forms bağlantıları yayımlayabilecekleri ve araştırmaları
+          için katılımcı bulabilecekleri paylaşım grubu.
+        </p>
+        <a href="https://t.me/yuksek_lisans_Anket"
+           target="_blank" rel="noopener"
+           class="btn">
+          Anket Grubuna Katıl
+        </a>
+      </div>
+
+      <div class="group-card">
+        <div class="group-icon">📊</div>
+        <h3>İstatistik - Veri Analiz</h3>
+        <p>
+          SPSS, AMOS, SmartPLS, hipotez testleri, bilimsel araştırma
+          yöntemleri, tez ve makale analizleri ile istatistiksel
+          değerlendirmelere yönelik paylaşım grubu.
+        </p>
+        <a href="https://t.me/istatistik_spss_analiz"
+           target="_blank" rel="noopener"
+           class="btn">
+          Analiz Grubuna Katıl
+        </a>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- HİZMETLER -->
+
+<section id="hizmetler">
+  <div class="container">
+
+    <div class="section-title">
+      <h2>Hizmetlerimiz</h2>
+      <p>
+        Bilimsel araştırmalarınızın analiz ve raporlama süreçlerine
+        yönelik istatistiksel destek.
+      </p>
+    </div>
+
+    <div class="services-grid">
+
+      <div class="service-card">
+        <h3>📊 Veri Analizi</h3>
+        <p>
+          Araştırma sorularına ve hipotezlere uygun istatistiksel
+          analiz yöntemlerinin belirlenmesi ve uygulanması.
+        </p>
+      </div>
+
+      <div class="service-card">
+        <h3>📈 SPSS Analizleri</h3>
+        <p>
+          Tanımlayıcı istatistikler, normallik, güvenilirlik,
+          korelasyon, regresyon, karşılaştırma testleri ve diğer analizler.
+        </p>
+      </div>
+
+      <div class="service-card">
+        <h3>📉 AMOS ve SmartPLS</h3>
+        <p>
+          Yapısal eşitlik modellemesi, doğrulayıcı faktör analizi,
+          aracılık ve düzenleyicilik analizleri.
+        </p>
+      </div>
+
+      <div class="service-card">
+        <h3>🎓 Akademik Araştırma</h3>
+        <p>
+          Tez, yüksek lisans, doktora ve bilimsel makale çalışmalarında
+          araştırma yöntemleri ve istatistiksel analiz desteği.
+        </p>
+      </div>
+
+      <div class="service-card">
+        <h3>📝 Sonuçların Raporlanması</h3>
+        <p>
+          Analiz bulgularının akademik yazım kurallarına uygun
+          biçimde tablo ve metinlerle raporlanması.
+        </p>
+      </div>
+
+      <div class="service-card">
+        <h3>💻 Diğer Analiz Programları</h3>
+        <p>
+          Jamovi, JASP, R, Python, MAXQDA, NVivo ve Excel
+          gibi programlarla araştırma süreçlerine yönelik destek.
+        </p>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- HAKKIMIZDA -->
+
+<section id="hakkimizda" class="light-section">
+  <div class="container">
+
+    <div class="section-title">
+      <h2>Hakkımızda</h2>
+    </div>
+
+    <div class="about-content">
+      <p>
+        ELZEM İSTATİSTİK & ANALİZ, akademik ve bilimsel araştırmalarda
+        ihtiyaç duyulan istatistiksel analiz, veri değerlendirme ve
+        sonuçların raporlanması süreçlerine yönelik destek sunmayı amaçlar.
+      </p>
+
+      <p>
+        Araştırmanın amacına, değişkenlerin yapısına ve veri özelliklerine
+        uygun analiz yöntemlerinin belirlenmesi önemsenir. Tez, makale
+        ve diğer bilimsel çalışmalarda analiz sonuçlarının anlaşılır
+        biçimde değerlendirilmesi hedeflenir.
+      </p>
+
+      <p>
+        İletişim ve başvuru için WhatsApp veya Telegram üzerinden
+        bizimle bağlantı kurabilirsiniz.
+      </p>
+    </div>
+
+  </div>
+</section>
+
+<!-- ÇALIŞMA SÜRECİ -->
+
+<section id="surec">
+  <div class="container">
+
+    <div class="section-title">
+      <h2>Çalışma Süreci</h2>
+      <p>Başvurudan analiz raporunun hazırlanmasına kadar izlenen süreç.</p>
+    </div>
+
+    <div class="steps">
+
+      <div class="step">
+        <div class="step-number">1</div>
+        <h3>Başvuru</h3>
+        <p>İhtiyaçlarınızı ve araştırmanızın kapsamını bize iletin.</p>
+      </div>
+
+      <div class="step">
+        <div class="step-number">2</div>
+        <h3>Değerlendirme</h3>
+        <p>Veri yapısı ve araştırma amacı değerlendirilir.</p>
+      </div>
+
+      <div class="step">
+        <div class="step-number">3</div>
+        <h3>Analiz</h3>
+        <p>Uygun istatistiksel analiz yöntemleri uygulanır.</p>
+      </div>
+
+      <div class="step">
+        <div class="step-number">4</div>
+        <h3>Raporlama</h3>
+        <p>Analiz sonuçları düzenlenerek raporlanır.</p>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- İLETİŞİM -->
+
+<section id="iletisim" class="light-section">
+  <div class="container">
+
+    <div class="contact-box">
+      <h2>Bizimle İletişime Geçin</h2>
+
+      <p>
+        Araştırmanız, teziniz veya veri analiz ihtiyaçlarınız
+        hakkında bilgi almak için bize ulaşabilirsiniz.
+      </p>
+
+      <div class="contact-buttons">
+
+        <a href="https://t.me/Verianaliz_raporlama"
+           target="_blank" rel="noopener"
+           class="btn btn-white">
+          Telegram Mesaj Gönder
+        </a>
+
+        <a href="https://wa.me/905518773521"
+           target="_blank" rel="noopener"
+           class="btn btn-green">
+          WhatsApp İletişim
+        </a>
+
+      </div>
+
+      <div class="contact-info">
+        Telefon / WhatsApp:
+        <a href="tel:+905518773521">0551 877 35 21</a>
+        <br>
+
+        E-posta:
+        <a href="mailto:verianalizspss@gmail.com">
+          verianalizspss@gmail.com
+        </a>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ALT BİLGİ -->
+
+<footer>
+  <div class="container">
+    <p>
+      © 2026 ELZEM İSTATİSTİK & ANALİZ.
+      Tüm hakları saklıdır.
+    </p>
+  </div>
+</footer>
+
+<!-- WHATSAPP SOHBET BALONCUĞU -->
+
+<div class="chat-tooltip" id="chatTooltip">
+  Size nasıl yardımcı olabiliriz?
+</div>
+
+<button class="chat-launcher"
+        id="chatLauncher"
+        aria-label="WhatsApp sohbetini aç"
+        aria-expanded="false">
+
+  <svg viewBox="0 0 32 32" aria-hidden="true">
+    <path d="M16 .5C7.45.5.5 7.4.5 15.95c0 2.73.72 5.4 2.08 7.76L.5 31.5l8-2.1a15.5 15.5 0 0 0 7.5 1.93h.01c8.55 0 15.49-6.95 15.49-15.5C31.5 7.3 24.55.5 16 .5zm0 28.2c-2.3 0-4.55-.62-6.5-1.8l-.47-.28-4.74 1.24 1.27-4.62-.3-.48a12.75 12.75 0 1 1 10.74 5.94zm7-9.55c-.38-.19-2.25-1.1-2.6-1.22-.35-.13-.6-.19-.85.19-.25.38-.97 1.22-1.19 1.47-.22.25-.44.28-.82.09-.38-.19-1.6-.59-3.05-1.88-1.13-1.01-1.89-2.26-2.11-2.64-.22-.38-.02-.58.17-.77.17-.17.38-.44.57-.66.19-.22.25-.38.38-.63.13-.25.06-.47-.03-.66-.1-.19-.85-2.05-1.16-2.8-.3-.73-.62-.63-.85-.64l-.72-.01c-.25 0-.66.09-1.01.47-.35.38-1.33 1.3-1.33 3.16s1.36 3.67 1.55 3.92c.19.25 2.67 4.08 6.47 5.72.9.39 1.61.62 2.16.79.91.29 1.73.25 2.38.15.73-.11 2.25-.92 2.57-1.8.32-.89.32-1.65.22-1.8-.09-.16-.34-.25-.72-.44z"/>
+  </svg>
+</button>
+
+<!-- SOHBET PENCERESİ -->
+
+<div class="chat-window" id="chatWindow" aria-label="WhatsApp sohbet penceresi">
+
+  <div class="chat-header">
+
+    <div class="chat-header-left">
+      <div class="chat-logo">📊</div>
+
+      <div>
+        <h3>ELZEM İSTATİSTİK & ANALİZ</h3>
+        <small>WhatsApp üzerinden iletişim</small>
+      </div>
+    </div>
+
+    <button class="chat-close"
+            id="chatClose"
+            aria-label="Sohbeti kapat">×</button>
+
+  </div>
+
+  <div class="chat-body">
+
+    <div class="chat-date">
+      <span>ELZEM İSTATİSTİK & ANALİZ</span>
+    </div>
+
+    <div class="chat-message">
+      <strong>Merhaba! 👋</strong>
+      <br><br>
+      ELZEM İSTATİSTİK & ANALİZ'e hoş geldiniz.
+      <br><br>
+      Size nasıl yardımcı olabiliriz?
+      <br><br>
+      SPSS, AMOS, SmartPLS, tez, makale ve akademik veri analizi
+      konularında bizimle iletişime geçebilirsiniz.
+      <span class="chat-time">Şimdi</span>
+    </div>
+
+    <div class="chat-suggestions">
+      <button type="button" data-message="Merhaba, SPSS veri analizi hakkında bilgi almak istiyorum.">
+        SPSS Analizi
+      </button>
+
+      <button type="button" data-message="Merhaba, tez ve makale analizi hakkında bilgi almak istiyorum.">
+        Tez / Makale Analizi
+      </button>
+
+      <button type="button" data-message="Merhaba, AMOS ve SmartPLS analizleri hakkında bilgi almak istiyorum.">
+        AMOS / SmartPLS
+      </button>
+    </div>
+
+  </div>
+
+  <div class="chat-footer">
+
+    <form class="chat-input-row" id="chatForm">
+
+      <input
+        type="text"
+        class="chat-input"
+        id="chatInput"
+        placeholder="Mesajınızı yazın..."
+        autocomplete="off"
+        aria-label="Mesajınız"
+        required
+      >
+
+      <button type="submit"
+              class="chat-send"
+              aria-label="WhatsApp üzerinden gönder">
+
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M2.01 21 23 12 2.01 3 2 10l15 2-15 2z"/>
+        </svg>
+
+      </button>
+
+    </form>
+
+    <div class="chat-note">
+      Mesajınız WhatsApp üzerinden iletilir.
+    </div>
+
+  </div>
+
+</div>
+
+<script>
+
+/* MOBİL MENÜ */
+
+const menuToggle = document.getElementById("menuToggle");
+const navLinks = document.getElementById("navLinks");
+
+menuToggle.addEventListener("click", function() {
+  navLinks.classList.toggle("active");
+});
+
+document.querySelectorAll(".nav-links a").forEach(function(link) {
+  link.addEventListener("click", function() {
+    navLinks.classList.remove("active");
+  });
+});
+
+
+/* WHATSAPP SOHBET PENCERESİ */
+
+const chatLauncher = document.getElementById("chatLauncher");
+const chatWindow = document.getElementById("chatWindow");
+const chatClose = document.getElementById("chatClose");
+const chatTooltip = document.getElementById("chatTooltip");
+const chatInput = document.getElementById("chatInput");
+const chatForm = document.getElementById("chatForm");
+
+const whatsappNumber = "905518773521";
+
+
+/* PENCEREYİ AÇ */
+
+function openChat() {
+  chatWindow.classList.add("open");
+  chatLauncher.setAttribute("aria-expanded", "true");
+  chatTooltip.style.display = "none";
+
+  setTimeout(function() {
+    chatInput.focus();
+  }, 200);
+}
+
+
+/* PENCEREYİ KAPAT */
+
+function closeChat() {
+  chatWindow.classList.remove("open");
+  chatLauncher.setAttribute("aria-expanded", "false");
+}
+
+
+/* BALONCUK TIKLAMA */
+
+chatLauncher.addEventListener("click", function() {
+  if (chatWindow.classList.contains("open")) {
+    closeChat();
+  } else {
+    openChat();
+  }
+});
+
+
+/* KAPATMA BUTONU */
+
+chatClose.addEventListener("click", closeChat);
+
+
+/* HAZIR MESAJ BUTONLARI */
+
+document.querySelectorAll(".chat-suggestions button").forEach(function(button) {
+  button.addEventListener("click", function() {
+    chatInput.value = button.getAttribute("data-message");
+    chatInput.focus();
+  });
+});
+
+
+/* MESAJ GÖNDERME */
+
+chatForm.addEventListener("submit", function(event) {
+  event.preventDefault();
+
+  const message = chatInput.value.trim();
+
+  if (!message) return;
+
+  const whatsappUrl =
+    "https://wa.me/905518773521?text=" +
+    encodeURIComponent(message);
+
+  window.open(whatsappUrl, "_blank");
+});
+
+
+/* DIŞARI TIKLAYINCA PENCEREYİ KAPATMA */
+
+document.addEventListener("keydown", function(event) {
+  if (event.key === "Escape") {
+    closeChat();
+  }
+});
+
+</script>
+
+</body>
+</html>
